@@ -78,6 +78,7 @@ class RichOutput:
     def display_summary(self, tables: list[Table]):
         if self.quiet:
             return
+        print()
         rich_print(Columns(tables))
 
     @staticmethod
@@ -100,7 +101,7 @@ class RichOutput:
 
         Args:
             data: The original dictionary.
-            order: If supplied, sorts by this order.
+            sorting_reference: If supplied, sorts by this order.
         """
         items = list(data.items())
         if sorting_reference:

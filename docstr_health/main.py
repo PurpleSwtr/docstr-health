@@ -1,5 +1,4 @@
 import sys
-from contextlib import contextmanager
 
 from rich import print as rich_print
 
@@ -16,13 +15,8 @@ from .core.settings import AppSettings
 from .sources import get_repository_source
 
 
-@contextmanager
-def spacing():
-    print()
-    yield
-
-
 def main():
+    """Entery point."""
     parser = get_parser()
     args = parser.parse_args()
 
@@ -99,9 +93,8 @@ def main():
 
 
 if __name__ == "__main__":
-    with spacing():
-        try:
-            sys.exit(main())
-        except DocstrHealthError as e:
-            rich_print(f"[red]{e}[/red]")
-            sys.exit(1)
+    try:
+        sys.exit(main())
+    except DocstrHealthError as e:
+        rich_print(f"[red]{e}[/red]")
+        sys.exit(1)
