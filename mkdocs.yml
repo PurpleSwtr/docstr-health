@@ -1,0 +1,162 @@
+site_name: docstr-health
+site_description: Health score and visualization for Python docstrings
+copyright: Copyright &copy; 2026 Mihail Sergeenko
+
+repo_url: https://github.com/PurpleSwtr/docstr-health
+repo_name: PurpleSwtr/docstr-health
+edit_uri: edit/main/docs/
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quick-start.md
+  - Usage:
+      - Basic Usage: usage/basic.md
+      - Output & Statuses: usage/output.md
+      - Thresholds & CI Mode: usage/thresholds.md
+      - Configuration: usage/configuration.md
+      - Advanced Features: usage/advanced.md
+      - Troubleshooting & FAQ: troubleshooting.md
+  - API Reference:
+      - Overview: api/overview.md
+      - CLI: api/cli.md
+      - Checkers: api/checkers.md
+      - Core: api/core.md
+      - Models: api/models.md
+      - Sources: api/sources.md
+  - Development:
+      - Contributing: development/contributing.md
+      - Release Process: development/release.md
+      - Roadmap: development/roadmap.md
+  - About:
+      - License: about/license.md
+      - Changelog: about/changelog.md
+
+theme:
+  name: material
+  logo: assets/icon.svg
+  favicon: assets/icon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue-grey
+      accent: blue
+      toggle:
+        icon: material/lightbulb-outline
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue-grey
+      accent: blue
+      toggle:
+        icon: material/lightbulb
+        name: Switch to light mode
+
+  features:
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.action.edit
+    - content.action.view
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.footnote.tooltips
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - pymdownx.details
+  - pymdownx.highlight:
+      use_pygments: true
+      pygments_style: monokai
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - autorefs:
+      resolve_closest: true
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+          site_description: Health score and visualization for Python docstrings
+        - locale: ru
+          name: Русский
+          build: true
+          site_description: Оценка здоровья и визуализация документации Python
+          copyright: Copyright &copy; 2026 Mihail Sergeenko
+          nav_translations:
+            Home: Главная
+            Getting Started: Начало работы
+            Installation: Установка
+            Quick Start: Быстрый старт
+            Usage: Использование
+            Basic Usage: Базовое использование
+            Output & Statuses: Вывод и статусы
+            Thresholds & CI Mode: Пороги и режим CI
+            Configuration: Конфигурация
+            Advanced Features: Продвинутые возможности
+            Troubleshooting & FAQ: Устранение неполадок и FAQ
+            API Reference: Справочник API
+            Overview: Обзор
+            CLI: CLI
+            Checkers: Проверки
+            Core: Ядро
+            Models: Модели
+            Sources: Источники
+            Development: Разработка
+            Contributing: Участие
+            Release Process: Процесс релиза
+            Roadmap: План развития
+            About: О проекте
+            License: Лицензия
+            Changelog: История изменений
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            merge_init_into_class: true
+            show_if_no_docstring: true
+            filters:
+              - "!^_"
+  - git-revision-date-localized:
+      enable_creation_date: false
+      type: date
+      fallback_to_build_date: true
+  - minify:
+      minify_html: true
+
+extra_css:
+  - stylesheets/extra.css
