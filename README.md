@@ -184,11 +184,11 @@ docstr-health --doc-modules
 
 The overall module status is computed from the individual function statuses:
 
-- **bad** — all or most functions are undocumented
-- **warning** — some functions are undocumented
-- **good** — all functions documented, few special sections
-- **special** — >50% of functions have parameter documentation
-- **epic** — >50% of functions have advanced documentation (returns, raises, examples)
+- **bad:** all or most functions are undocumented
+- **warning:** some functions are undocumented
+- **good:** all functions documented, few special sections
+- **special:** >50% of functions have parameter documentation
+- **epic:** >50% of functions have advanced documentation (returns, raises, examples)
 
 ## Configuration
 
