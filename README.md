@@ -2,8 +2,6 @@
   <img src="https://raw.githubusercontent.com/PurpleSwtr/docstr-health/main/docs/assets/logo.png" alt="Docstr-Health" width="100%"/>
 </p>
 
-# Docstr-Health
-
 <p align="center">
   <a href="https://pypi.org/project/docstr-health/">
     <img src="https://img.shields.io/pypi/v/docstr-health" alt="PyPI version">
@@ -24,12 +22,14 @@
     <img src="https://img.shields.io/github/stars/PurpleSwtr/docstr-health?style=social" alt="GitHub stars">
   </a>
 </p>
+<p align="center">
+  <a align="center" href="https://madebyhuman.iamjarl.com"><img src="https://madebyhuman.iamjarl.com/badges/made-white.svg" alt="Made by Human" width="180" height="40">
+  </a>
+</p>
 
-`docstr-health` is a rich-powered CLI health score and visualization tool for Python docstrings.
+rich powered CLI health score and visualization tool for Python docstrings.
 
-Analyze the quality of any Python project's documentation — locally, from Git, or PyPI packages.
-
-## Preview
+Analyze the quality of any Python project's documentation locally, from Git, or PyPI packages.
 
 <img src="https://raw.githubusercontent.com/PurpleSwtr/docstr-health/main/docs/assets/preview.gif" alt="Preview" />
 
@@ -39,9 +39,7 @@ Analyze the quality of any Python project's documentation — locally, from Git,
 - [How It Compares](#how-it-compares)
   - [When to use docstr-health](#when-to-use-docstr-health)
 - [Installation](#installation)
-  - [Using `uv`](#using-uv)
-  - [Using `pip`](#using-pip)
-  - [From source](#from-source)
+- [Documentation](#documentation)
 - [Usage](#usage)
   - [Scan a local project](#scan-a-local-project)
   - [Scan a Git repository](#scan-a-git-repository)
@@ -53,7 +51,6 @@ Analyze the quality of any Python project's documentation — locally, from Git,
   - [Docstring statuses](#docstring-statuses)
   - [Module statuses](#module-statuses)
 - [Configuration](#configuration)
-- [Development](#development)
 - [Contributing](#contributing)
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
@@ -62,31 +59,31 @@ Analyze the quality of any Python project's documentation — locally, from Git,
 
 ## Features
 
-- **Local & remote scanning** — works on local directories, Git repositories, and PyPI packages
-- **Docstring quality grading** — each function gets a status: `good`, `special`, `epic`, `bad`
-- **Rich terminal UI** — color-coded output with panels, tables, and progress bars
-- **Configurable rules** — customize symbols, colors, and keyword requirements via `config.toml`
-- **Module-level statistics** — per-module breakdown with overall project summary
-- **PEP 257 awareness** — checks for Args, Returns, Raises, and other standard sections
-- **Async support** — properly distinguishes sync/async functions
-- **Cache & no-cache modes** — clone remote repos once or scan fresh every time
+- **Local & remote scanning:** works on local directories, Git repositories, and PyPI packages
+- **Docstring quality grading:** each function gets a status: `good`, `special`, `epic`, `bad`
+- **Rich terminal UI:** color-coded output with panels, tables, and progress bars
+- **Configurable rules:** customize symbols, colors, and keyword requirements via `config.toml`
+- **Module-level statistics:** per-module breakdown with overall project summary
+- **PEP 257 awareness:** checks for Args, Returns, Raises, and other standard sections
+- **Async support:** properly distinguishes sync/async functions
+- **Cache & no-cache modes:** clone remote repos once or scan fresh every time
 
 ---
 
 ## How It Compares
 
-| Feature                          | docstr-health                                | pydoclint                                | darglint / darglint2                     | interrogate                       | docstr_coverage            |
-| -------------------------------- | -------------------------------------------- | ---------------------------------------- | ---------------------------------------- | --------------------------------- | -------------------------- |
-| **Scope**                        | Docstring **quality** grading                | Docstring **correctness** vs signature   | Docstring **correctness** vs signature   | Docstring **coverage** (%)        | Docstring **coverage** (%) |
-| **Quality levels**               | ✅ `bad` → `good` → `special` → `epic`       | ❌ Pass/fail only                        | ❌ Pass/fail only                        | ❌ Percentage only                | ❌ Percentage only         |
-| **Rich terminal UI**             | ✅ Rich panels, colors, symbols              | ❌ Plain text                            | ❌ Plain text                            | ❌ ASCII table                    | ❌ Plain text              |
-| **Remote scanning (Git / PyPI)** | ✅ Built-in                                  | ❌                                       | ❌                                       | ❌                                | ❌                         |
-| **Configurable rules**           | ✅ `config.toml` (symbols, colors, keywords) | ✅ CLI flags + config                    | ✅ `.darglint` config                    | ✅ `pyproject.toml` / `setup.cfg` | ✅ `.docstr.yaml`          |
-| **Pre-commit hook**              | ❌ Planned                                   | ✅                                       | ✅                                       | ✅                                | ✅                         |
-| **Performance**                  | ✅ Fast (AST-based)                          | ⚡ Very fast                             | ❌ Slow (CYK parser)                     | ✅ Fast                           | ✅ Fast                    |
-| **Docstring styles**             | ✅ Google, Sphinx, NumPy                     | ✅ Google, Sphinx, NumPy                 | ✅ Google, Sphinx, NumPy                 | ❌ Coverage only                  | ❌ Coverage only           |
-| **Signature validation**         | ❌ Planned                                   | ✅ Checks args/returns/raises match code | ✅ Checks args/returns/raises match code | ❌                                | ❌                         |
-| **Coverage badge generation**    | ❌ Planned                                   | ❌                                       | ❌                                       | ✅ SVG/PNG                        | ✅ SVG                     |
+| Feature                          | docstr-health                               | pydoclint                               | darglint / darglint2                    | interrogate                      | docstr_coverage            |
+| -------------------------------- | ------------------------------------------- | --------------------------------------- | --------------------------------------- | -------------------------------- | -------------------------- |
+| **Scope**                        | Docstring **quality** grading               | Docstring **correctness** vs signature  | Docstring **correctness** vs signature  | Docstring **coverage** (%)       | Docstring **coverage** (%) |
+| **Quality levels**               | ✓ `bad` → `good` → `special` → `epic`       | ✗ Pass/fail only                        | ✗ Pass/fail only                        | ✗ Percentage only                | ✗ Percentage only          |
+| **Rich terminal UI**             | ✓ Rich panels, colors, symbols              | ✗ Plain text                            | ✗ Plain text                            | ✗ ASCII table                    | ✗ Plain text               |
+| **Remote scanning (Git / PyPI)** | ✓ Built-in                                  | ✗                                       | ✗                                       | ✗                                | ✗                          |
+| **Configurable rules**           | ✓ `config.toml` (symbols, colors, keywords) | ✓ CLI flags + config                    | ✓ `.darglint` config                    | ✓ `pyproject.toml` / `setup.cfg` | ✓ `.docstr.yaml`           |
+| **Pre-commit hook**              | ✗ Planned                                   | ✓                                       | ✓                                       | ✓                                | ✓                          |
+| **Performance**                  | ✓ Fast (AST-based)                          | ✓ Fast                                  | ✗ Slow (CYK parser)                     | ✓ Fast                           | ✓ Fast                     |
+| **Docstring styles**             | ✓ Google, Sphinx, NumPy                     | ✓ Google, Sphinx, NumPy                 | ✓ Google, Sphinx, NumPy                 | ✗ Coverage only                  | ✗ Coverage only            |
+| **Signature validation**         | ✗ Planned                                   | ✓ Checks args/returns/raises match code | ✓ Checks args/returns/raises match code | ✗                                | ✗                          |
+| **Coverage badge generation**    | ✗ Planned                                   | ✗                                       | ✗                                       | ✓ SVG/PNG                        | ✓ SVG                      |
 
 ### When to use docstr-health
 
@@ -99,26 +96,15 @@ Analyze the quality of any Python project's documentation — locally, from Git,
 
 ## Installation
 
-### Using `uv`
-
-```shell
-uv pip install docstr-health
-```
-
-### Using `pip`
-
 ```shell
 pip install docstr-health
 ```
 
-### From source
+---
 
-```shell
-git clone https://github.com/PurpleSwtr/docstr-health.git
-cd docstr-health
-uv venv
-uv pip install .
-```
+## Documentation
+
+Full documentation is available on the [documentation website](https://purpleswtr.github.io/docstr-health/).
 
 ---
 
@@ -166,18 +152,22 @@ docstr-health --doc-modules
 
 ### All flags
 
-| Flag             | Description                             |
-| ---------------- | --------------------------------------- |
-| `--repo-url`     | Scan a remote Git repository            |
-| `--pypi-package` | Scan a remote PyPI package              |
-| `--cache-dir`    | Custom cache directory for remote repos |
-| `--no-cache`     | Do not cache remote repositories        |
-| `--compact`      | Show only summary statistics            |
-| `--doc-modules`  | Include module `__doc__` strings        |
-| `--ignore-tests` | Skip test files and directories         |
-| `--version`      | Show version and exit                   |
-
----
+| Flag                  | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| `--repo-url`          | Scan a remote Git repository                                 |
+| `--pypi-package`      | Scan a remote PyPI package                                   |
+| `--cache-dir`         | Custom cache directory for remote repos                      |
+| `--no-cache`          | Do not cache remote repositories                             |
+| `--compact`           | Show only summary statistics                                 |
+| `--doc-modules`       | Include module `__doc__` strings                             |
+| `--ignore-tests`      | Skip test files and directories                              |
+| `--short-names`       | Replace full file paths with short names                     |
+| `--ci`                | CI mode: suppress output, exit 1 if status ≤ `failure_level` |
+| `--threshold-bad`     | Threshold for bad status (default: 80)                       |
+| `--threshold-warning` | Threshold for warning status (default: 60)                   |
+| `--threshold-special` | Threshold for special status (default: 50)                   |
+| `--threshold-epic`    | Threshold for epic status (default: 50)                      |
+| `--version`           | Show version and exit                                        |
 
 ## Output
 
@@ -200,59 +190,18 @@ The overall module status is computed from the individual function statuses:
 - **special** — >50% of functions have parameter documentation
 - **epic** — >50% of functions have advanced documentation (returns, raises, examples)
 
----
-
 ## Configuration
 
-Customize the behavior by editing `config.toml` inside the package, or fork the defaults.
-
-**Available options in `[user_parameters]`:**
+Defaults ship with the package. Override anything you need in `pyproject.toml`:
 
 ```toml
-debug = false                  # Enable verbose logging
-use_uv = true                  # Use uv instead of pip for PyPI downloads
+[tool.docstr-health]
 excluded = [".venv", "__init__", "__pycache__"]
-excluded_functions = ["wrapper"]
-
-# Customize display symbols and colors
-common_symbol = "●"
-bad_symbol = "✗"
-warning_symbol = "⚠"
-good_symbol = "✔"
-special_symbol = "★"
-epic_symbol = "♥"
-skipped_symbol ="…"
-
-common_color = "white"
-bad_color = "red"
-warning_color = "dark_orange"
-good_color = "green"
-special_color = "yellow"
-epic_color = "purple"
-skipped_color ="gray"
+threshold_bad = 80
+threshold_warning = 60
 ```
 
-**Docstring requirement levels** define which keywords trigger a `special` or `epic` status. By default `requires_v4` is used.
-
----
-
-## Development
-
-```shell
-git clone https://github.com/PurpleSwtr/docstr-health.git
-cd docstr-health
-uv venv
-uv sync --group dev
-uv run docstr-health .
-```
-
-Run tests:
-
-```shell
-uv run pytest
-```
-
----
+All available options and their defaults: see [`config.toml`](./docstr_health/config.toml).
 
 ## Contributing
 
