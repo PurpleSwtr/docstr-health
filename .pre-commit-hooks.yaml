@@ -1,0 +1,7 @@
+- id: docstr-health
+  name: docstr-health
+  description: Check Python docstring health
+  entry: docstr-health --ci
+  language: python
+  types: [python]
+  pass_filenames: false

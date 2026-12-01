@@ -27,9 +27,9 @@
   </a>
 </p>
 
-rich powered CLI health score and visualization tool for Python docstrings.
+CLI and CI tool for fast docstring quality checks in Python projects. Detailed statistics for functions, classes, modules, and the whole project.
 
-Analyze the quality of any Python project's documentation locally, from Git, or PyPI packages.
+Analyze documentation quality locally, from Git repositories, or from PyPI packages.
 
 <img src="https://raw.githubusercontent.com/PurpleSwtr/docstr-health/main/docs/assets/preview.gif" alt="Preview" />
 
@@ -59,38 +59,43 @@ Analyze the quality of any Python project's documentation locally, from Git, or 
 
 ## Features
 
-- **Local & remote scanning:** works on local directories, Git repositories, and PyPI packages
-- **Docstring quality grading:** each function gets a status: `good`, `special`, `epic`, `bad`
-- **Rich terminal UI:** color-coded output with panels, tables, and progress bars
-- **Configurable rules:** customize symbols, colors, and keyword requirements via `config.toml`
-- **Module-level statistics:** per-module breakdown with overall project summary
-- **PEP 257 awareness:** checks for Args, Returns, Raises, and other standard sections
-- **Async support:** properly distinguishes sync/async functions
-- **Cache & no-cache modes:** clone remote repos once or scan fresh every time
+- **Local & remote scanning:** local directories, Git repositories, and PyPI packages
+- **Multi-level quality grading:** each object gets `bad`, `good`, `special`, or `epic` status
+- **Detailed statistics:** breakdown by functions, classes, modules, and overall project
+- **CI & pre-commit ready:** `--ci` mode with configurable failure level, plus a ready-to-use pre-commit hook
+- **Fast AST-based analysis:** parses Python code without importing it
+- **Rich terminal UI:** color-coded panels, tables, and progress bars
+- **Flexible configuration:** tune thresholds, symbols, colors, and keywords via `pyproject.toml`
+- **Docstring style awareness:** detects common sections used by PEP 257, Google, Sphinx, and NumPy styles
+- **Clickable file navigation:** jump to files directly from supported terminals/IDEs
 
 ---
 
 ## How It Compares
 
-| Feature                          | docstr-health                               | pydoclint                               | darglint / darglint2                    | interrogate                      | docstr_coverage            |
-| -------------------------------- | ------------------------------------------- | --------------------------------------- | --------------------------------------- | -------------------------------- | -------------------------- |
-| **Scope**                        | Docstring **quality** grading               | Docstring **correctness** vs signature  | Docstring **correctness** vs signature  | Docstring **coverage** (%)       | Docstring **coverage** (%) |
-| **Quality levels**               | ✓ `bad` → `good` → `special` → `epic`       | ✗ Pass/fail only                        | ✗ Pass/fail only                        | ✗ Percentage only                | ✗ Percentage only          |
-| **Rich terminal UI**             | ✓ Rich panels, colors, symbols              | ✗ Plain text                            | ✗ Plain text                            | ✗ ASCII table                    | ✗ Plain text               |
-| **Remote scanning (Git / PyPI)** | ✓ Built-in                                  | ✗                                       | ✗                                       | ✗                                | ✗                          |
-| **Configurable rules**           | ✓ `config.toml` (symbols, colors, keywords) | ✓ CLI flags + config                    | ✓ `.darglint` config                    | ✓ `pyproject.toml` / `setup.cfg` | ✓ `.docstr.yaml`           |
-| **Pre-commit hook**              | ✗ Planned                                   | ✓                                       | ✓                                       | ✓                                | ✓                          |
-| **Performance**                  | ✓ Fast (AST-based)                          | ✓ Fast                                  | ✗ Slow (CYK parser)                     | ✓ Fast                           | ✓ Fast                     |
-| **Docstring styles**             | ✓ Google, Sphinx, NumPy                     | ✓ Google, Sphinx, NumPy                 | ✓ Google, Sphinx, NumPy                 | ✗ Coverage only                  | ✗ Coverage only            |
-| **Signature validation**         | ✗ Planned                                   | ✓ Checks args/returns/raises match code | ✓ Checks args/returns/raises match code | ✗                                | ✗                          |
-| **Coverage badge generation**    | ✗ Planned                                   | ✗                                       | ✗                                       | ✓ SVG/PNG                        | ✓ SVG                      |
+| Feature                          | docstr-health                          | pydoclint                               | darglint / darglint2                    | interrogate                      | docstr_coverage            |
+| -------------------------------- | -------------------------------------- | --------------------------------------- | --------------------------------------- | -------------------------------- | -------------------------- |
+| **Scope**                        | Docstring **quality** grading          | Docstring **correctness** vs signature  | Docstring **correctness** vs signature  | Docstring **coverage** (%)       | Docstring **coverage** (%) |
+| **Quality levels**               | ✓ `bad`, `good`, `special`, `epic`     | ✗ Pass/fail only                        | ✗ Pass/fail only                        | ✗ Percentage only                | ✗ Percentage only          |
+| **Detailed stats**               | ✓ Functions, classes, modules, project | ✗                                       | ✗                                       | ✓ Coverage totals                | ✓ Coverage totals          |
+| **Rich terminal UI**             | ✓ Rich panels, colors, symbols         | ✗ Plain text                            | ✗ Plain text                            | ✗ ASCII table                    | ✗ Plain text               |
+| **Remote scanning (Git / PyPI)** | ✓ Built-in                             | ✗                                       | ✗                                       | ✗                                | ✗                          |
+| **CI mode / exit code**          | ✓ `--ci` with `failure_level`          | ✓                                       | ✓                                       | ✓                                | ✓                          |
+| **Pre-commit hook**              | ✓                                      | ✓                                       | ✓                                       | ✓                                | ✓                          |
+| **Configurable rules**           | ✓ `pyproject.toml`                     | ✓ CLI flags + config                    | ✓ `.darglint` config                    | ✓ `pyproject.toml` / `setup.cfg` | ✓ `.docstr.yaml`           |
+| **Performance**                  | ✓ Fast (AST-based)                     | ✓ Fast                                  | ✗ Slow (CYK parser)                     | ✓ Fast                           | ✓ Fast                     |
+| **Docstring styles**             | ✓ PEP 257, Google, Sphinx, NumPy       | ✓ Google, Sphinx, NumPy                 | ✓ Google, Sphinx, NumPy                 | ✗ Coverage only                  | ✗ Coverage only            |
+| **Documentation**                | ✓                                      | ✓                                       | ✓                                       | ✓                                | ✓                          |
+| **Signature validation**         | ✗ Planned                              | ✓ Checks args/returns/raises match code | ✓ Checks args/returns/raises match code | ✗                                | ✗                          |
+| **Coverage badge generation**    | ✗ Planned                              | ✗                                       | ✗                                       | ✓ SVG/PNG                        | ✓ SVG                      |
 
 ### When to use docstr-health
 
+- You want to **measure documentation depth**, not just its existence
 - You want a **quick visual health score** for your project's documentation
 - You need to **scan remote repositories** (Git, PyPI) without cloning manually
 - You want **color-coded terminal output** with rich formatting
-- You want to distinguish between "has a docstring" (good), "has parameter docs" (special), and "has full docs with returns/raises" (epic)
+- You want to **enforce docstring quality in CI/pre-commit** with a configurable failure threshold.
 
 ---
 
@@ -133,6 +138,20 @@ docstr-health --pypi-package requests
 ```
 
 Downloads and scans the package from PyPI.
+
+### Use in CI / pre-commit
+
+```shell
+docstr-health --ci --threshold-warning 60
+```
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4
+    hooks:
+      - id: docstr-health
+```
 
 ### Compact mode
 
@@ -192,7 +211,7 @@ The overall module status is computed from the individual function statuses:
 
 ## Configuration
 
-Defaults ship with the package. Override anything you need in `pyproject.toml`:
+Defaults ship with the package. Override anything you need in `pyproject.toml` (or use CLI flags):
 
 ```toml
 [tool.docstr-health]
@@ -216,5 +235,4 @@ details.
 
 ## Acknowledgements
 
-Built using just one library:
-[Rich](https://github.com/Textualize/rich)
+Huge thanks to [Textualize](https://github.com/Textualize) for [Rich](https://github.com/Textualize/rich), library powering this project.

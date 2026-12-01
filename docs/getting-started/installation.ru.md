@@ -50,6 +50,21 @@ uv run docstr-health --version
 docstr-health --version
 ```
 
+## Pre-commit хук
+
+`docstr-health` можно использовать как хук [pre-commit](https://pre-commit.com/):
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4 # используйте актуальный тег
+    hooks:
+      - id: docstr-health
+```
+
+См. [Пороги и режим CI](../usage/thresholds.md#pre-commit-hook) для настройки
+`args`, `failure_level` и порогов.
+
 ## Что дальше
 
 - [Быстрый старт](quick-start.md) — запустите первое сканирование.

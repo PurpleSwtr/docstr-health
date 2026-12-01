@@ -68,3 +68,34 @@ failure_level = "good"
     pip install docstr-health
     docstr-health --ci --threshold-warning 50
 ```
+
+## Pre-commit хук
+
+`docstr-health` можно запускать как хук [pre-commit](https://pre-commit.com/).
+Добавьте в `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4 # используйте актуальный тег
+    hooks:
+      - id: docstr-health
+```
+
+Хук запускает `docstr-health --ci` в корне репозитория (`pass_filenames: false`),
+поэтому при коммите Python-файла проверяется весь проект.
+
+Переопределите аргументы под свою политику:
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4
+    hooks:
+      - id: docstr-health
+        args: [--ci, --threshold-warning, "50", --ignore-tests]
+```
+
+!!! note
+    В хуке по умолчанию включён режим CI. Настройте `failure_level` и пороги в
+    `pyproject.toml` или передайте их через `args`.

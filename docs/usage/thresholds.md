@@ -69,3 +69,34 @@ Statuses are ordered `bad < warning < good < special < epic`, so
     pip install docstr-health
     docstr-health --ci --threshold-warning 50
 ```
+
+## Pre-commit hook
+
+You can run `docstr-health` as a [pre-commit](https://pre-commit.com/) hook.
+Add this to your `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4 # use the latest tag
+    hooks:
+      - id: docstr-health
+```
+
+The hook runs `docstr-health --ci` on the repository root (`pass_filenames: false`),
+so it checks the whole project whenever a Python file is committed.
+
+Override arguments to match your policy:
+
+```yaml
+repos:
+  - repo: https://github.com/PurpleSwtr/docstr-health
+    rev: v0.1.4
+    hooks:
+      - id: docstr-health
+        args: [--ci, --threshold-warning, "50", --ignore-tests]
+```
+
+!!! note
+    CI mode is enabled by default in the hook. Configure `failure_level` and
+    thresholds in `pyproject.toml` or pass them via `args`.
