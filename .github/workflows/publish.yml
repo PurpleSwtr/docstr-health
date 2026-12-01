@@ -3,13 +3,63 @@ name: Publish to PyPI
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: astral-sh/setup-uv@v5
-      - run: uv build
-      - run: uv publish
+
+      - name: Build
+        run: uv build
+
+      - name: Publish to PyPI
+        run: uv publish
         env:
           UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+
+      - name: Determine tag and version
+        id: meta
+        shell: bash
+        run: |
+          VERSION=$(python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])")
+          TAG="v$VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Extract changelog section
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, pathlib, re, sys
+          version = os.environ["VERSION"]
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          pattern = re.compile(rf"^## \[{re.escape(version)}\].*?(?=^## \[|\Z)", re.M | re.S)
+          m = pattern.search(text)
+          if not m:
+              print(f"Changelog section for {version} not found", file=sys.stderr)
+              sys.exit(1)
+          pathlib.Path("release_notes.md").write_text(m.group(0).rstrip() + "\n", encoding="utf-8")
+          PY
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+
+      - name: Create or update GitHub release
+        shell: bash
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          FILES=(dist/*)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file release_notes.md
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" --title "$TAG" --notes-file release_notes.md --verify-tag "${FILES[@]}"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
