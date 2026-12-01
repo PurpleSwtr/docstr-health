@@ -59,25 +59,34 @@ class ProjectChecker:
     def skipped_modules(self) -> list[tuple[Path, str]]:
         return self._skipped_modules
 
+    def _is_excluded(self, file_path: Path) -> bool:
+        file_name = file_path.name.lower()
+        path_str = str(file_path).lower()
+        excluded = [word.lower() for word in self.settings.excluded]
+        return any(file_name.startswith(excl) or excl in path_str for excl in excluded)
+
     def _scan_python_files(self) -> list[Path]:
         result: list[Path] = []
-        if self.settings.ignore_tests:
+        if self.settings.ignore_tests and "test_" not in self.settings.excluded:
             self.settings.excluded.append("test_")
-        if self._target_dir:
-            for file_path in self._target_dir.rglob("*.py"):
-                file_name = file_path.name.lower()
-                path_str = str(file_path).lower()
-                excluded = [word.lower() for word in self.settings.excluded]
 
-                is_excluded = any(
-                    file_name.startswith(excl) or excl in path_str for excl in excluded
-                )
+        scan_paths = self.source.get_scan_paths()
+        roots = scan_paths if scan_paths is not None else ([self._target_dir] if self._target_dir else [])
 
-                if not is_excluded:
+        for root in roots:
+            if root.is_file():
+                if root.suffix == ".py" and not self._is_excluded(root):
+                    result.append(root)
+                continue
+
+            if not root.is_dir():
+                continue
+
+            for file_path in root.rglob("*.py"):
+                if not self._is_excluded(file_path):
                     result.append(file_path)
 
-            if not result:
-                raise PythonFilesNotFound()
+        if not result:
+            raise PythonFilesNotFound()
 
-            return result
-        return []
+        return result

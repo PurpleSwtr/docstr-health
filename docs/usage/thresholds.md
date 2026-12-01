@@ -78,7 +78,7 @@ Add this to your `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4 # use the latest tag
+    rev: v0.1.5 # use the latest tag
     hooks:
       - id: docstr-health
 ```
@@ -91,7 +91,7 @@ Override arguments to match your policy:
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4
+    rev: v0.1.5
     hooks:
       - id: docstr-health
         args: [--ci, --threshold-warning, "50", --ignore-tests]

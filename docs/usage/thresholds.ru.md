@@ -77,7 +77,7 @@ failure_level = "good"
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4 # используйте актуальный тег
+    rev: v0.1.5 # используйте актуальный тег
     hooks:
       - id: docstr-health
 ```
@@ -90,7 +90,7 @@ repos:
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4
+    rev: v0.1.5
     hooks:
       - id: docstr-health
         args: [--ci, --threshold-warning, "50", --ignore-tests]

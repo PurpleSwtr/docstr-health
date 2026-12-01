@@ -57,7 +57,7 @@ docstr-health --version
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4 # use the latest tag
+    rev: v0.1.5 # use the latest tag
     hooks:
       - id: docstr-health
 ```

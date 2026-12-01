@@ -148,7 +148,7 @@ docstr-health --ci --threshold-warning 60
 ```yaml
 repos:
   - repo: https://github.com/PurpleSwtr/docstr-health
-    rev: v0.1.4
+    rev: v0.1.5
     hooks:
       - id: docstr-health
 ```

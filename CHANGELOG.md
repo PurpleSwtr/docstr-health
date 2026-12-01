@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.5] - 2026-12-01
+
+### Features
+
+- Add pre-commit hook support via `.pre-commit-hooks.yaml`
+
+### Bug Fixes
+
+- Fix PyPI package scanning to analyze only the requested package, not its dependencies
+
 ## [0.1.4] - 2026-08-28
 
 ### Bug Fixes

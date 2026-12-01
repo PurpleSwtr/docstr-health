@@ -12,6 +12,10 @@ class BaseSource(ABC):
         """
         ...
 
+    def get_scan_paths(self) -> list[Path] | None:
+        """Return specific paths to scan, or None to scan the whole source path."""
+        return None
+
     @abstractmethod
     def cleanup(self) -> None:
         """Cleans up temporary files (if any)."""
